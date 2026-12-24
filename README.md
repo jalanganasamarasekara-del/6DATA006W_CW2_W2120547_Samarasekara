@@ -2,15 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Student ID | `<FILL IN>` |
+| Student ID | `W2120547` |
 | Terminal digit (D0) | 5 |
 | Allocated track | **ODD** - Consumer Electronics Sales & Purchase Intention |
 | Kaggle dataset | https://www.kaggle.com/datasets/rabieelkharoua/consumer-electronics-sales-dataset |
 | Publisher | rabieelkharoua |
-| Date accessed | `<FILL IN>` |
-| Native file name(s) | `<FILL IN>` |
-| Native row count(s) | `<FILL IN - from evidence/phase1_bronze_summary.json>` |
-| Licence | `<FILL IN - copy from the Kaggle page>` |
+| Date accessed | `24/12/2026` |
+| Native file name(s) | `consumer_electronics_sales_data.csv` |
+| Native row count(s) | `9001` |
+| Licence | `Attribution 4.0 International (CC BY 4.0)` |
 | Demo video | `<FILL IN unlisted link>` |
 
 ## Data provenance (what is native vs generated)

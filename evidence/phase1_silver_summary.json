@@ -1,0 +1,9 @@
+{
+  "bronze_rows": 9000,
+  "silver_rows": 9000,
+  "rejected_rows": 0,
+  "unique_record_ids": 9000,
+  "product_ids_with_multiple_records": 0,
+  "event_timestamp_rule": "2026-01-01 00:00:00 UTC + source_row_number * 600s",
+  "business_key_rule": "product-level baseline = first occurrence (lowest source_row_number)"
+}

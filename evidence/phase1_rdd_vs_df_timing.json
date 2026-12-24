@@ -1,0 +1,18 @@
+{
+  "rdd_seconds": [
+    3.0011264879999544,
+    2.870165263999752,
+    2.7246870809999564,
+    2.5649916699999267,
+    2.54744435900011
+  ],
+  "dataframe_seconds": [
+    2.4119851469999958,
+    2.4809901089997766,
+    2.416217006000352,
+    2.4034261829997376,
+    2.28276434899999
+  ],
+  "rows_in_silver": 9000,
+  "note": "tiny dataset: runtime dominated by task scheduling and Python serialisation"
+}

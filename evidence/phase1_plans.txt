@@ -1,0 +1,90 @@
+=== RDD lineage: rdd.toDebugString() ===
+(2) PythonRDD[191] at RDD at PythonRDD.scala:53 []
+ |  MapPartitionsRDD[190] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[189] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(2) PairwiseRDD[188] at reduceByKey at /workspaces/6DATA006W_CW2_W2120547_Samarasekara/phase1_lakehouse/05_rdd_vs_dataframe.py:27 []
+    |  PythonRDD[187] at reduceByKey at /workspaces/6DATA006W_CW2_W2120547_Samarasekara/phase1_lakehouse/05_rdd_vs_dataframe.py:27 []
+    |  MapPartitionsRDD[186] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[185] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  SQLExecutionRDD[184] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[183] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[182] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  FileScanRDD[181] at javaToPython at NativeMethodAccessorImpl.java:0 []
+
+=== DataFrame: explain(extended=True) ===
+== Parsed Logical Plan ==
+'Aggregate ['category, 'ProductBrand], ['category, 'ProductBrand, count(1) AS count#2639L]
++- Filter (CustomerSatisfaction#55 <= 2)
+   +- Relation [ProductID#48,ProductCategory#49,ProductBrand#50,ProductPrice#51,CustomerAge#52,CustomerGender#53,PurchaseFrequency#54,CustomerSatisfaction#55,PurchaseIntent#56,source_file_path#57,source_row_number#58L,source_file#59,ingest_timestamp#60,source_dataset_url#61,source_publisher#62,source_date_accessed#63,source_licence#64,data_origin#65,product_id#66,category#67,primary_metric#68,secondary_metric#69,target_label#70,record_id#71,... 4 more fields] parquet
+
+== Analyzed Logical Plan ==
+category: string, ProductBrand: string, count: bigint
+Aggregate [category#67, ProductBrand#50], [category#67, ProductBrand#50, count(1) AS count#2639L]
++- Filter (CustomerSatisfaction#55 <= 2)
+   +- Relation [ProductID#48,ProductCategory#49,ProductBrand#50,ProductPrice#51,CustomerAge#52,CustomerGender#53,PurchaseFrequency#54,CustomerSatisfaction#55,PurchaseIntent#56,source_file_path#57,source_row_number#58L,source_file#59,ingest_timestamp#60,source_dataset_url#61,source_publisher#62,source_date_accessed#63,source_licence#64,data_origin#65,product_id#66,category#67,primary_metric#68,secondary_metric#69,target_label#70,record_id#71,... 4 more fields] parquet
+
+== Optimized Logical Plan ==
+Aggregate [category#67, ProductBrand#50], [category#67, ProductBrand#50, count(1) AS count#2639L]
++- Project [ProductBrand#50, category#67]
+   +- Filter (isnotnull(CustomerSatisfaction#55) AND (CustomerSatisfaction#55 <= 2))
+      +- Relation [ProductID#48,ProductCategory#49,ProductBrand#50,ProductPrice#51,CustomerAge#52,CustomerGender#53,PurchaseFrequency#54,CustomerSatisfaction#55,PurchaseIntent#56,source_file_path#57,source_row_number#58L,source_file#59,ingest_timestamp#60,source_dataset_url#61,source_publisher#62,source_date_accessed#63,source_licence#64,data_origin#65,product_id#66,category#67,primary_metric#68,secondary_metric#69,target_label#70,record_id#71,... 4 more fields] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[category#67, ProductBrand#50], functions=[count(1)], output=[category#67, ProductBrand#50, count#2639L])
+   +- Exchange hashpartitioning(category#67, ProductBrand#50, 8), ENSURE_REQUIREMENTS, [plan_id=971]
+      +- HashAggregate(keys=[category#67, ProductBrand#50], functions=[partial_count(1)], output=[category#67, ProductBrand#50, count#2721L])
+         +- Project [ProductBrand#50, category#67]
+            +- Filter (isnotnull(CustomerSatisfaction#55) AND (CustomerSatisfaction#55 <= 2))
+               +- FileScan parquet [ProductBrand#50,CustomerSatisfaction#55,category#67] Batched: true, DataFilters: [isnotnull(CustomerSatisfaction#55), (CustomerSatisfaction#55 <= 2)], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[abfss://silver@dlsjalanganacw2.dfs.core.windows.net/consumer_elec..., PartitionFilters: [], PushedFilters: [IsNotNull(CustomerSatisfaction), LessThanOrEqual(CustomerSatisfaction,2)], ReadSchema: struct<ProductBrand:string,CustomerSatisfaction:int>
+
+
+=== DataFrame: explain(mode='formatted') ===
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [ProductBrand#50, CustomerSatisfaction#55, category#67]
+Batched: true
+Location: PreparedDeltaFileIndex [abfss://silver@dlsjalanganacw2.dfs.core.windows.net/consumer_electronics]
+PushedFilters: [IsNotNull(CustomerSatisfaction), LessThanOrEqual(CustomerSatisfaction,2)]
+ReadSchema: struct<ProductBrand:string,CustomerSatisfaction:int>
+
+(2) Filter
+Input [3]: [ProductBrand#50, CustomerSatisfaction#55, category#67]
+Condition : (isnotnull(CustomerSatisfaction#55) AND (CustomerSatisfaction#55 <= 2))
+
+(3) Project
+Output [2]: [ProductBrand#50, category#67]
+Input [3]: [ProductBrand#50, CustomerSatisfaction#55, category#67]
+
+(4) HashAggregate
+Input [2]: [ProductBrand#50, category#67]
+Keys [2]: [category#67, ProductBrand#50]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#2832L]
+Results [3]: [category#67, ProductBrand#50, count#2833L]
+
+(5) Exchange
+Input [3]: [category#67, ProductBrand#50, count#2833L]
+Arguments: hashpartitioning(category#67, ProductBrand#50, 8), ENSURE_REQUIREMENTS, [plan_id=1000]
+
+(6) HashAggregate
+Input [3]: [category#67, ProductBrand#50, count#2833L]
+Keys [2]: [category#67, ProductBrand#50]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#2750L]
+Results [3]: [category#67, ProductBrand#50, count(1)#2750L AS count#2751L]
+
+(7) AdaptiveSparkPlan
+Output [3]: [category#67, ProductBrand#50, count#2751L]
+Arguments: isFinalPlan=false
+
+

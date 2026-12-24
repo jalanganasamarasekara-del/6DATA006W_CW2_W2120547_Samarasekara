@@ -1,0 +1,16 @@
+{
+  "rows_total": 1303,
+  "rows_current": 500,
+  "batches": [
+    {
+      "batch": 1,
+      "change_ts": "2026-03-01 00:00:00",
+      "changed_products": 404
+    },
+    {
+      "batch": 2,
+      "change_ts": "2026-06-01 00:00:00",
+      "changed_products": 399
+    }
+  ]
+}
