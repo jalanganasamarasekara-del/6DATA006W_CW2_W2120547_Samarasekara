@@ -1,0 +1,37 @@
+// ===== Run in https://dataexplorer.azure.com  (free cluster: https://aka.ms/kustofree) =====
+
+// 0) Create the table, then ingest data/derived/silver_export.csv with the portal wizard
+//    (Ingest data -> From local file -> format CSV -> "Ignore the first record").
+.create table ConsumerElectronics (
+    record_id: string, product_id: string, category: string, brand: string,
+    primary_metric: real, secondary_metric: real, target_label: int,
+    customer_age: int, customer_gender: int, purchase_frequency: int,
+    event_timestamp: datetime, summary_context: string, source_row_number: long )
+
+// Record count (document this number)
+ConsumerElectronics | count
+
+// ---- Query 1 (Aggregation): p95 price and mean satisfaction by category -----------------------
+ConsumerElectronics
+| where isnotempty(product_id) and isnotnull(primary_metric)
+| summarize
+    records = count(),
+    p95_price_currency_units = percentile(primary_metric, 95),
+    mean_satisfaction_1to5 = avg(secondary_metric)
+    by category
+| project category, records, p95_price_currency_units, mean_satisfaction_1to5
+| order by p95_price_currency_units desc
+
+// ---- Query 2 (Search): whole-word search in the GENERATED summary_context ----------------------
+// has_any matches whole terms and uses ADX's term index (inverted index over string columns),
+// so it is much faster than contains(). 'Smart Watches' is tokenised into the terms Smart, Watches.
+ConsumerElectronics
+| where summary_context has_any ("Smartphones", "Samsung", "Apple")
+| summarize matches = count() by category, brand
+| order by matches desc
+
+// ---- Query 3 (Time series): daily volume by category (event_timestamp is SIMULATED) -----------
+ConsumerElectronics
+| summarize volume = count() by bin(event_timestamp, 1d), category
+| order by event_timestamp asc
+| render timechart

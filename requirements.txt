@@ -1,0 +1,15 @@
+# Use Python 3.11 (PySpark 3.5 does not support 3.12+ reliably). Java 17 is also required for Phase 1.
+pyspark==3.5.1
+delta-spark==3.2.0
+pandas
+pyarrow
+python-dotenv
+scikit-learn
+azure-eventhub
+azure-cosmos
+azure-identity
+azure-ai-ml
+azure-ai-contentsafety
+openai
+jsonschema
+streamlit

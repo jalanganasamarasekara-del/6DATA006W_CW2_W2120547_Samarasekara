@@ -1,0 +1,8 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "SINK_STORAGE_CONNECTION": "<connection string of the ADLS Gen2 storage account that holds streaming-sink>"
+  }
+}
