@@ -1,0 +1,9 @@
+{
+  "replay_start_utc": "2026-12-28T06:02:44Z",
+  "events_per_sec": 10,
+  "seconds_run": 240,
+  "events_sent": 2400,
+  "events_failed": 0,
+  "stopped_by_signal": false,
+  "seed": 20270104
+}
