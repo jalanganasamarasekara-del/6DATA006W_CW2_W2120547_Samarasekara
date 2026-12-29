@@ -1,0 +1,13 @@
+ROC-AUC: 0.956
+F1: 0.959
+Confusion matrix [[TN, FP], [FN, TP]]:
+[[569  44]
+ [ 17 720]]
+Permutation importance (drop in AUC):
+CustomerGender          0.2274
+CustomerSatisfaction    0.1913
+CustomerAge             0.1396
+ProductPrice            0.0027
+PurchaseFrequency       0.0012
+ProductCategory         0.0004
+ProductBrand           -0.0001

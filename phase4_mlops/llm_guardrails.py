@@ -62,9 +62,17 @@ def build_facts(records):
 def _allowed_numbers(facts, records):
     nums = set(ALWAYS_ALLOWED_NUMBERS)
     nums.update(float(v) for v in facts.values())
+
     for r in records:
         for f in ("primary_metric", "secondary_metric", "target_label"):
             nums.add(float(r[f]))
+
+        # Product IDs are supplied source data too.
+        # Allow numeric portions of IDs if the model mentions them.
+        product_id = str(r.get("product_id", ""))
+        for token in re.findall(r"\d+(?:\.\d+)?", product_id):
+            nums.add(float(token))
+
     return nums
 
 

@@ -1,0 +1,35 @@
+{
+  "model": "openrouter/free",
+  "category": "Smartphones",
+  "facts": {
+    "record_count": 10,
+    "mean_price": 1131.88,
+    "min_price": 312.95,
+    "max_price": 2697.27,
+    "mean_satisfaction": 2.9,
+    "purchase_intent_rate_pct": 60.0
+  },
+  "output": {
+    "key_findings": [
+      "The dataset contains multiple Smartphones records with a range of prices and satisfaction scores.",
+      "The aggregate facts show a mean price, minimum price, maximum price, mean satisfaction, and purchase intent rate.",
+      "Purchase intent is not consistently aligned with satisfaction.",
+      "Samsung and HP records show purchase intent yes, while Apple and Other Brands records show mixed purchase intent.",
+      "Other Brands records show a mix of purchase intent and satisfaction levels."
+    ],
+    "evidence_fields": [
+      "record_count",
+      "mean_price",
+      "min_price",
+      "max_price",
+      "mean_satisfaction",
+      "purchase_intent_rate_pct",
+      "category",
+      "brand",
+      "primary_metric",
+      "secondary_metric",
+      "target_label"
+    ],
+    "recommended_action": "Prioritise high-satisfaction smartphones and review purchase intent for records with low satisfaction."
+  }
+}
