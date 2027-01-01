@@ -15,7 +15,7 @@
 | Native columns | `9` |
 | Licence | `Attribution 4.0 International (CC BY 4.0)` |
 
-##Project Overview
+## Project Overview
 The GlobalMart Omnichannel Intelligence Platform is an end-to-end big data engineering project developed for the ODD Consumer Electronics Sales and Purchase Intention track. It demonstrates the implementation of a cloud-connected data platform using Microsoft Azure, PySpark, Delta Lake, Azure Event Hubs, Azure Stream Analytics, Azure Cosmos DB, Azure Data Explorer, Streamlit, Azure Machine Learning and Generative AI.
 The solution is organised into four phases:
 ->Phase 1 – Lakehouse: Batch ingestion, Bronze-Silver-Gold transformations, historical tracking using SCD Type 2 and distributed processing analysis.
@@ -37,5 +37,8 @@ No API keys or other credentials are included in this repository.
 `phase1_lakehouse/` Bronze-Silver-Gold, SCD2, RDD-vs-DataFrame | `phase2_streaming/` producer, ASA query, Azure Function |
 `phase3_serving/` Cosmos DB, ADX KQL, Streamlit | `phase4_mlops/` AutoML, LLM, Content Safety, tests |
 `.github/workflows/evaluate.yml` CI 
+
+## Demo Video
+(https://drive.google.com/file/d/1-DiNQrOfLS_wZvq3-UyoJvmG86vlqjBp/view?usp=sharing)
 
 
